@@ -1,9 +1,18 @@
+import Category from "../Models/category.js";
 import Subcategory from "../Models/subcategory.js";
 
 export async function AddSubcat(req, res) {
     const {subcategory} = req.body
+    const {catId} = req.params
     try {
-
+        const checkCat = await Category.findById(catId)
+        if (!checkCat) {
+             return res.status(404).json({
+                Message: "Not Found",
+                success: false,
+                data : null
+            })
+        }
         const check = await Subcategory.findOne({subcategory})
         if(check){
             return res.status(400).json({
@@ -13,7 +22,8 @@ export async function AddSubcat(req, res) {
             })
         }
         const saveSubcat = new Subcategory({
-            subcategory
+            subcategory,
+            category:catId
         })
         await saveSubcat.save()
         return res.status(201).json({
