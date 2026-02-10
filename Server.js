@@ -10,6 +10,9 @@ import cors from 'cors'
 import categoryRouter from './src/Routes/category.routes.js';
 import subcatRouter from './src/Routes/subcategory.routes.js';
 import cartRouter from './src/Routes/cart.routes.js';
+import orderRouter from './src/Routes/oreder.routes.js';
+import foodRouter from './src/Routes/food.routes.js';
+import paymentRouter from './src/Routes/payment.routes.js';
 const port = 3000
 app.use(cors())
 app.use(express.json())
@@ -19,6 +22,9 @@ app.use('/user',userRouter)
 app.use('/cat', categoryRouter)
 app.use('/subcat', subcatRouter)
 app.use('/cart', cartRouter)
+app.use('/order', orderRouter)
+app.use('/food', foodRouter)
+app.use('/payment', paymentRouter)
 
 
 
