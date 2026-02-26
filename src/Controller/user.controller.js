@@ -109,3 +109,28 @@ export async function Login(req, res) {
     }
 
 }
+
+export async function Delete(req, res) {
+    const {id} = req.params
+    console.log(id);
+    try {
+        const result = await User.findByIdAndDelete(id);
+        return res.status(200).json({
+            Message : "User Deleted Successfully",
+            Success: true,
+            Data: result
+        });
+        
+    } catch (error) {
+        console.log(error);
+        return res.status(500).json({
+            Message : "INTERNAL SERVER ERROR",
+            Success: false,
+            Data: null
+        })
+        
+        
+    }
+    
+    
+}
